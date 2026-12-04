@@ -1,0 +1,49 @@
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 242 246 250; --surface: 255 255 255; --raised: 232 239 246; --edge: 214 224 235;
+  --ink: 14 34 48; --mute: 96 118 135;
+  --brand: 22 119 200; --cyan: 14 165 190;
+  --ok: 22 150 100; --warn: 224 125 24; --crit: 216 58 52; --info: 40 120 210;
+  --shadow: 0 1px 2px rgb(14 34 48 / .05), 0 8px 24px -10px rgb(14 60 100 / .18);
+  color-scheme: light;
+}
+.dark {
+  --bg: 8 17 30; --surface: 15 29 48; --raised: 22 42 68; --edge: 33 58 90;
+  --ink: 226 236 246; --mute: 140 163 188;
+  --brand: 70 170 255; --cyan: 56 214 232;
+  --ok: 52 205 140; --warn: 255 168 60; --crit: 255 99 92; --info: 90 168 255;
+  --shadow: 0 0 0 1px rgb(70 170 255 / .06), 0 10px 30px -12px rgb(0 0 0 / .6);
+  color-scheme: dark;
+}
+html, body, #root { height: 100%; }
+body { @apply bg-bg text-ink font-sans antialiased; transition: background-color .35s ease, color .35s ease; }
+* { transition-property: background-color, border-color, color, fill, stroke, box-shadow; transition-duration: .3s; transition-timing-function: ease; }
+.recharts-wrapper *, .no-tr * { transition: none; }
+.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.card { @apply bg-surface border border-edge rounded-2xl shadow-card; }
+.dark .card { box-shadow: var(--shadow), inset 0 1px 0 rgb(120 190 255 / .05); }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold border border-transparent select-none; transition-property: transform, background-color, box-shadow, opacity; }
+.btn:active { transform: translateY(1px) scale(.98); }
+.btn:focus-visible, .focus-ring:focus-visible { outline: 2px solid rgb(var(--brand)); outline-offset: 2px; }
+.btn-primary { @apply bg-brand text-white shadow-md hover:opacity-90; }
+.dark .btn-primary { @apply text-bg; }
+.btn-ghost { @apply bg-raised text-ink hover:bg-edge; }
+.btn-danger { @apply bg-crit text-white hover:opacity-90; }
+.dark .btn-danger { @apply text-bg; }
+.btn-outline { @apply border-edge bg-surface text-ink hover:bg-raised; }
+.btn:disabled { @apply opacity-50 cursor-not-allowed; }
+.input { @apply w-full rounded-xl border border-edge bg-bg px-3 py-2 text-sm text-ink; }
+.input:focus { outline: 2px solid rgb(var(--brand)); outline-offset: 1px; }
+.glass { background: rgb(var(--surface) / .72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: rgb(var(--edge)); border-radius: 8px; }
+.grid-bg { background-image: radial-gradient(rgb(var(--edge) / .7) 1px, transparent 1px); background-size: 22px 22px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+@media print { aside, header { display: none; } }

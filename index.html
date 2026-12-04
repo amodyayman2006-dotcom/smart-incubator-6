@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="الحاضنة الذكية لتفقيس البيض - Smart Incubator (Simulation Mode)" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>الحاضنة الذكية | Smart Incubator</title>
+    <script>
+      // Apply saved (or default) theme/lang before first paint to avoid flashes.
+      try {
+        var t = localStorage.getItem('smartIncubator.theme') || 'light';
+        var l = localStorage.getItem('smartIncubator.lang') || 'ar';
+        document.documentElement.classList.toggle('dark', t === 'dark');
+        document.documentElement.lang = l;
+        document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
